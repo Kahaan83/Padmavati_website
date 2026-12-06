@@ -56,6 +56,7 @@
     #quote .quote-form .field:has(> textarea) { grid-column: 1 / -1; }
   }
   @media (max-width: 639px) { main > section.section > .wrap > .fill { flex: 1 0 auto; } #quote .quote-form textarea { min-height: max(110px, calc(200vh - 1355px)); min-height: max(110px, calc(200lvh - 1355px)); } }
+  @media (max-width: 1023px) { #reviews .quote--face + .quote--face { margin-top: var(--s-7, 48px); } }
   @media (max-width: 1023px) { #products .frame--fill, #process .develop { aspect-ratio: 4 / 3; height: auto; flex: none; } }
   @media (max-width: 639px) { #reviews .quote--face { grid-template-columns: minmax(0, 1fr) 88px; gap: var(--s-4); } #reviews .quote__face { width: 88px; height: 110px; } }
 </style>
