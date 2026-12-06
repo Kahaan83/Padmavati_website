@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Padmavati Enterprise: design and print for doctors and hospitals in Ahmedabad</title>
+<meta name="description" content="Clinic logos, prescription pads, case files, NABH forms and brochures, designed and printed in Naranpura, Ahmedabad since 1977.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Padmavati Enterprise: design and print for doctors and hospitals">
+<meta property="og:description" content="Healthcare stationery and branding from Ahmedabad, designed in-house and printed since 1977.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#f7f8f6">
+<!-- <link rel="canonical" href="https://padmavatienterprise.com/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7f8f6; --p-surface: #e9efee; --p-ink: #13212c; --p-muted: #616b72;
+  --p-accent: #17639c; --p-accent-ink: #f7f8f6; --p-action: #17639c; --p-action-ink: #f7f8f6;
+  --p-inv-bg: #13212c; --p-inv-surface: #202e38; --p-inv-ink: #f7f8f6; --p-inv-muted: #989fa3;
+  --p-inv-accent: #f7f8f6; --p-inv-accent-ink: #13212c; --p-inv-action: #f7f8f6; --p-inv-action-ink: #13212c;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>
+  /* the client's own logo file in the bar and on the dark footer */
+  .nav__logo img { height: 40px; }
+  .footer .nav__logo img { height: 56px; }
+  @media (max-width: 639px) { .nav__logo img { height: 32px; } }
+  #reviews .quote--face { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--s-5); align-items: start; }
+  #reviews .quote__face { grid-column: 2; grid-row: 1; width: 120px; height: 150px; object-fit: cover; border-radius: var(--r-md); }
+  @media (min-width: 1024px) {
+    #reviews .grid.fill > .span-6 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+    #quote .quote-form textarea { min-height: max(110px, calc(100vh - 522px)); min-height: max(110px, calc(100svh - 522px)); }
+  }
+  @media (min-width: 640px) {
+    #quote .quote-form .field:has(> textarea) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) { main > section.section > .wrap > .fill { flex: 1 0 auto; } #quote .quote-form textarea { min-height: max(110px, calc(200vh - 1355px)); min-height: max(110px, calc(200lvh - 1355px)); } }
+  @media (max-width: 1023px) { #reviews .quote--face + .quote--face { margin-top: var(--s-7, 48px); } }
+  @media (max-width: 1023px) { #products .frame--fill, #process .develop { aspect-ratio: 4 / 3; height: auto; flex: none; } }
+  @media (max-width: 639px) { #reviews .quote--face { grid-template-columns: minmax(0, 1fr) 88px; gap: var(--s-4); } #reviews .quote__face { width: 88px; height: 110px; } }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero film (the frame holds the client's stationery mockup; no film, so no play control), nav nav-centre,
+           close close-photo, footer footer-dark, rhythm dark-band (#process), buttons arrow, mark: the client's own logo
+     palette: the client's logo colours through start.mjs brand (navy ink, logo blue action, cool off-white ground);
+           type hanken (Hanken Grotesk)
+     moments: picture-develops on the products photograph (#products), photo-chapters on the work (#work) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="assets/img/logo.png" alt="Padmavati Enterprise" width="958" height="335"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#products">Products</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reviews">Reviews</a></div>
+      <div class="nav__item"><a class="nav__link" href="#quote">Quote</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <img src="assets/img/work/shreyan-stationery.jpg" alt="Letterhead and two visiting cards designed for Shreyan ENT Hospital, with a pencil and a binder clip" width="1600" height="1065" style="--ly-pos: 50% 50%; --ly-pos-phone: 38% 50%" fetchpriority="high" data-source="client" data-subject="stationery printed for Shreyan ENT Hospital">
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">Design and print for doctors and hospitals</h1>
+            <p class="hero__lead">Logos, Rx pads, case files, NABH forms and brochures, designed and printed in Ahmedabad since 1977.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--secondary" href="#work">See our work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="products-h">Products for clinics and hospitals</h2>
+        <p>We only work for healthcare, so we know what a consent form, an IPD file or a doctor's letterpad has to carry.</p>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-5">
+          <li data-peek-to="branding" tabindex="0"><span class="rows__name">Clinic branding</span><p>Logo, visiting cards and signage artwork for a new practice.</p></li>
+          <li data-peek-to="pads" tabindex="0"><span class="rows__name">Prescription pads and letterpads</span><p>Your degrees, timings and clinic address, laid out to write on.</p></li>
+          <li data-peek-to="files" tabindex="0"><span class="rows__name">Files, NABH forms and registers</span><p>OPD and IPD files, consent forms, indoor documents and ID cards.</p></li>
+          <li data-peek-to="brochures" tabindex="0"><span class="rows__name">Brochures and booklets</span><p>One-fold to four-fold, for services, packages and patient advice.</p></li>
+          <li data-peek-to="openings" tabindex="0"><span class="rows__name">Openings and gifts</span><p>Inauguration cards, new-born baby kits, bags and printed pen drives.</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="branding" src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo pressed into textured white paper" width="590" height="640" data-source="client" data-subject="logo designed for Devam Hospital">
+          <img class="frame__img" data-peek-for="pads" src="assets/img/work/padmavati-letterpad.jpg" alt="A folded letterpad with the Padmavati Enterprise logo, a name, a number and a QR code" width="802" height="953" hidden data-source="client" data-subject="letterpad designed by Padmavati Enterprise">
+          <img class="frame__img" data-peek-for="files" src="assets/img/work/polyclinic-case-file.jpg" alt="Open case file for The HealthCare PolyClinic with its clinic list, a route map and patient details" width="800" height="640" hidden data-source="client" data-subject="case file printed for a polyclinic">
+          <img class="frame__img" data-peek-for="brochures" src="assets/img/work/gynaecare-booklet.jpg" alt="Open booklet for Gynaecare Women's Hospital with a route map and a green cover" width="790" height="640" hidden data-source="client" data-subject="booklet printed for Gynaecare Women's Hospital">
+          <img class="frame__img" data-peek-for="openings" src="assets/img/work/shreyan-inauguration-card.jpg" alt="Inauguration card for Shreyan ENT Hospital with a red ribbon on the cover and a route map inside" width="1600" height="1067" hidden data-source="client" data-subject="inauguration card printed for Shreyan ENT Hospital">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" data-moment="photo-chapters" aria-labelledby="work-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="work-h">Recent work for hospitals in Gujarat</h2><p>Each piece was designed in our studio, checked with the doctor as a proof, then printed.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/work/nidaan-file-folder.jpg" alt="Report folder for Nidaan Radiology and Imaging Centre, its back listing scans and its front showing imaging machines" width="1600" height="1067" data-source="client" data-subject="report folder printed for Nidaan Radiology"></figure>
+          <h3>Report folder for Nidaan Radiology, Bhuj</h3>
+          <p>Every scan the centre offers on the back, the two radiologists and a line for the patient's name on the front.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/work/gynaecare-trifold.jpg" alt="Tri-fold brochure for Gynaecare Women's Hospital showing its facilities and a route map" width="1600" height="1067" data-source="client" data-subject="brochure printed for Gynaecare Women's Hospital"></figure>
+          <h3>Tri-fold brochure for Gynaecare Women's Hospital</h3>
+          <p>Facilities, the operating theatre and IVF lab, and a drawn map to the hospital in Satellite, Ahmedabad.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/work/airmed-visiting-cards.jpg" alt="A stack of red visiting cards for Airmed Pathology Labs and its sonography centre" width="1600" height="1067" data-source="client" data-subject="visiting cards printed for Airmed Pathology Labs"></figure>
+          <h3>Visiting cards for Airmed Pathology Labs</h3>
+          <p>Cards in the lab's own red for its sonography centre, with the branch address and numbers on the back.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="process-h">The order process in 3 steps</h2>
+            <p>Most orders start with a WhatsApp message and end with a box delivered to the clinic.</p>
+          </div>
+          <ol class="rows">
+            <li><span class="rows__name">1. Your details on WhatsApp</span><p>Your name, degrees and logo, or a photo of an old print. A rough phone photo is enough.</p></li>
+            <li><span class="rows__name">2. A design proof to approve</span><p>We check spellings, numbers and colours with you before anything is printed.</p></li>
+            <li><span class="rows__name">3. The printed order, delivered</span><p>Short and medium runs, printed, packed and sent to your clinic or hospital.</p></li>
+          </ol>
+        </div>
+        <figure class="develop frame frame--photo frame--fill span-6 start-7" data-moment="picture-develops"><img class="frame__img" src="assets/img/photo-f28533487-960.jpg" srcset="assets/img/photo-f28533487-500.jpg 500w, assets/img/photo-f28533487-960.jpg 960w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 50vw" alt="A small offset press with a stack of paper running through its rollers" width="960" height="722" loading="lazy" decoding="async" data-source="stand-in" data-subject="offset printing press"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="reviews-h">Reviews from doctors</h2>
+            <p>Over 2,000 doctors and hospitals have ordered from us since 1977, from single clinics to multi-speciality hospitals.</p>
+          </div>
+          <p>We have also designed for Max Super Speciality Surgical Hospital, Darshan Diagnostic Centre, Chirayu Hospital, Wellspring IVF and Gandhinagar Fetal Medicine Centre.</p>
+        </div>
+        <div class="span-6 start-7 stack-6">
+          <figure class="quote quote--face">
+            <img class="quote__face" src="assets/img/people/dr-kaushik-shah.jpg" alt="Dr. Kaushik Shah" width="120" height="150" loading="lazy" data-source="client" data-subject="portrait of Dr. Kaushik Shah">
+            <div class="stack-4"><blockquote>Professional and timely delivery of well designed patient files and the other things our hospital needs.</blockquote>
+            <div class="person"><span><span class="person__name">Dr. Kaushik Shah</span><span class="person__role">AIMS Hospital, Mandvi</span></span></div></div>
+          </figure>
+          <figure class="quote quote--face">
+            <img class="quote__face" src="assets/img/people/dr-nitesh-patel.jpg" alt="Dr. Nitesh Patel" width="120" height="150" loading="lazy" data-source="client" data-subject="portrait of Dr. Nitesh Patel">
+            <div class="stack-4"><blockquote>Multiple design options, from minimal to detailed, for every purpose we asked about.</blockquote>
+            <div class="person"><span><span class="person__name">Dr. Nitesh Patel</span><span class="person__role">Samarpan Hospital, Ahmedabad</span></span></div></div>
+          </figure>
+          <figure class="quote quote--face">
+            <img class="quote__face" src="assets/img/people/dr-amit-gupta.jpg" alt="Dr. Amit Gupta" width="120" height="150" loading="lazy" data-source="client" data-subject="portrait of Dr. Amit Gupta">
+            <div class="stack-4"><blockquote>One place for our printing, design and stationery, from the centre&rsquo;s forms to its brochures.</blockquote>
+            <div class="person"><span><span class="person__name">Dr. Amit Gupta</span><span class="person__role">Usmanpura Imaging Center</span></span></div></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quote" style="--hm: 2" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="quote-h">A print quote on WhatsApp</h2>
+            <p>Fill this in and WhatsApp opens with your message ready to send. You can also call or visit us.</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">Phone</span><p><a class="link" href="tel:+919426338720">+91 94 2633 8720</a>, <a class="link" href="tel:+919428801716">+91 94 2880 1716</a></p></li>
+            <li><span class="rows__name">Email</span><p><a class="link" href="mailto:sarthaktradingco@gmail.com">sarthaktradingco@gmail.com</a></p></li>
+            <li><span class="rows__name">Office</span><p>7/38 Patrakar Colony, near Vijay Nagar School, Vijaynagar, Naranpura, Ahmedabad 380013</p></li>
+          </ul>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=Patrakar%20Colony%20Naranpura%20Ahmedabad" target="_blank" rel="noopener">See the area</a></p>
+        </div>
+        <div class="span-6 start-7">
+          <form class="form quote-form" action="https://wa.me/919426338720" method="get" target="_blank" novalidate>
+            <input type="hidden" name="text" value="">
+            <div class="field"><label for="f-name">Your name</label>
+              <input id="f-name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Write your name, so we know who to reply to.</p></div>
+            <div class="field"><label for="f-clinic">Clinic or hospital</label>
+              <input id="f-clinic" type="text" autocomplete="organization" aria-describedby="f-clinic-err">
+              <p class="field__error" id="f-clinic-err" hidden>Write the clinic or hospital name.</p></div>
+            <div class="field"><label for="f-need">What you need printed</label>
+              <textarea id="f-need" rows="4" required aria-describedby="f-need-err"></textarea>
+              <p class="field__error" id="f-need-err" hidden>Write what you need, for example Rx pads or case files.</p></div>
+            <div class="field"><label for="f-qty">Quantity</label>
+              <input id="f-qty" type="text" inputmode="numeric" autocomplete="off" aria-describedby="f-qty-err">
+              <p class="field__error" id="f-qty-err" hidden>Write how many you need, as a number.</p></div>
+            <div class="field"><label for="f-city">City for delivery</label>
+              <input id="f-city" type="text" autocomplete="address-level2" aria-describedby="f-city-err">
+              <p class="field__error" id="f-city-err" hidden>Write the city we should deliver to.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Get a quote on WhatsApp</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="t-small muted">Your message goes to +91 94 2633 8720 on WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Print your clinic's stationery with us</h2><p class="t-lead">From Naranpura, Ahmedabad, for doctors and hospitals since 1977.</p></div>
+        <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/img/photo-f48095070.jpg" srcset="assets/img/photo-f48095070-500.jpg 500w, assets/img/photo-f48095070-960.jpg 960w, assets/img/photo-f48095070.jpg 1280w" sizes="(max-width: 639px) 180vw, 100vw" alt="Ink units of an offset press with a gloved hand on the controls" width="1280" height="853" loading="lazy" decoding="async" data-source="stand-in" data-subject="offset printing press" style="--pos: 50% 40%"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="assets/img/logo-white.png" alt="Padmavati Enterprise" width="300" height="105"></a>
+          <p class="footer__lede">Design and print for healthcare, since 1977.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Products</h3><ul><li><a href="#products">Branding</a></li><li><a href="#products">Stationery</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Recent work</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">How orders work</a></li><li><a href="#quote">Quote form</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+919426338720">Call us</a></li><li><a href="mailto:sarthaktradingco@gmail.com">Email us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Padmavati Enterprise</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+</nav>
+
+<script>
+  // The quote form opens WhatsApp: the visible fields carry no name, so only "text" goes to wa.me,
+  // written here from the fields as they are filled in.
+  (function () {
+    var form = document.querySelector('.quote-form');
+    if (!form) return;
+    var text = form.querySelector('input[name="text"]');
+    var val = function (id) { return document.getElementById(id).value.trim(); };
+    var write = function () {
+      var lines = ['Hello Padmavati Enterprise, I would like a quote.'];
+      if (val('f-name')) lines.push('Name: ' + val('f-name'));
+      if (val('f-clinic')) lines.push('Clinic or hospital: ' + val('f-clinic'));
+      if (val('f-need')) lines.push('Need printed: ' + val('f-need'));
+      if (val('f-qty')) lines.push('Quantity: ' + val('f-qty'));
+      if (val('f-city')) lines.push('City: ' + val('f-city'));
+      text.value = lines.join('\n');
+    };
+    form.addEventListener('input', write);
+    write();
+  })();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
