@@ -1,0 +1,79 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f28533487-960.jpg",
+   "files": [
+    "photo-f28533487-500.jpg",
+    "photo-f28533487-960.jpg"
+   ],
+   "id": "f28533487",
+   "alt": "Offfset press",
+   "by": "Thamizhpparithi Maari",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Offfset_press.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f60217402.jpg",
+   "files": [
+    "photo-f60217402-500.jpg",
+    "photo-f60217402-960.jpg",
+    "photo-f60217402.jpg"
+   ],
+   "id": "f60217402",
+   "alt": "Offset press 4 color",
+   "by": "Romain Salomon",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Offset_press_4_color.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f49628681.jpg",
+   "files": [
+    "photo-f49628681-500.jpg",
+    "photo-f49628681-960.jpg",
+    "photo-f49628681.jpg"
+   ],
+   "id": "f49628681",
+   "alt": "Offset printing at Watermark Press, San Francisco, California",
+   "by": "David Peters",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Offset_printing_at_Watermark_Press,_San_Francisco,_California.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f60215333.jpg",
+   "files": [
+    "photo-f60215333-500.jpg",
+    "photo-f60215333-960.jpg",
+    "photo-f60215333.jpg"
+   ],
+   "id": "f60215333",
+   "alt": "Offset press",
+   "by": "Romain Salomon",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Offset_press.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f48095070.jpg",
+   "files": [
+    "photo-f48095070-500.jpg",
+    "photo-f48095070-960.jpg",
+    "photo-f48095070.jpg"
+   ],
+   "id": "f48095070",
+   "alt": "Offset printing press 2",
+   "by": "Aatu Dorochenko",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Offset_printing_press_2.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

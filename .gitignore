@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design tooling
+.taste-skill/
+shots/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
