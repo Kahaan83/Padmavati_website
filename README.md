@@ -31,3 +31,7 @@ Then open http://localhost:3000.
 ## Deploy
 
 Plain static files: no build step. On Vercel set the framework preset to **Other** with no build command and the output directory as the project root.
+
+## License
+
+MIT, see `LICENSE`.
