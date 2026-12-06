@@ -39,26 +39,61 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <style>
   /* the client's own logo file in the bar and on the dark footer */
   .nav__logo img { height: 40px; }
   .footer .nav__logo img { height: 56px; }
   @media (max-width: 639px) { .nav__logo img { height: 32px; } }
+
+  /* sections are as tall as what they hold, with the kit's own padding above and below */
+  main > section.section:not(.hero), footer.closing { height: auto; min-height: 0; }
+  main > section.section > .wrap { height: auto; }
+  main > section.section > .wrap > .fill { flex: 0 0 auto; }
+
+  /* products: each sample mounted whole on a soft panel, never cropped */
+  #products .frame--fill { aspect-ratio: 5 / 4; height: auto; background: var(--p-surface); border-radius: var(--r-lg, 16px); }
+  #products .frame__img { object-fit: contain; padding: clamp(16px, 3vw, 40px); }
+  #products .rows__name, #process .rows__name { font-size: 1.25rem; font-weight: 600; }
+  #process .develop { aspect-ratio: 4 / 3; height: auto; }
+
+  /* work: a mosaic of real pieces, each captioned with piece, client and city */
+  .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7, 48px); }
+  .work-grid figure { margin: 0; display: flex; flex-direction: column; gap: var(--s-3, 12px); }
+  .work-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg, 16px); background: var(--p-surface); display: block; }
+  .work-grid figcaption { font-size: 0.95rem; color: var(--p-muted); }
+  .work-grid figcaption b { color: var(--p-ink); font-weight: 600; display: block; font-size: 1.05rem; }
+  .work-grid .w-feature { grid-column: 1 / span 8; grid-row: span 2; }
+  .work-grid .w-feature img { aspect-ratio: auto; height: 100%; flex: 1; min-height: 0; }
+  .work-grid .w-side { grid-column: 9 / span 4; }
+  .work-grid .w-half { grid-column: span 6; }
+  .clients { margin-top: var(--s-9, 96px); }
+  .clients h3 { font-size: 1.25rem; font-weight: 600; }
+  .clients ul { list-style: none; padding: 0; margin: var(--s-5, 24px) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: color-mix(in oklab, var(--p-ink) 12%, transparent); border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); border-radius: var(--r-lg, 16px); overflow: hidden; }
+  .clients li { background: #fff; position: relative; aspect-ratio: 2 / 1; }
+  .clients img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 72%; max-height: 74%; mix-blend-mode: multiply; filter: grayscale(1); opacity: .85; transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+  .clients li:hover img { filter: none; opacity: 1; }
+  @media (max-width: 1023px) {
+    .work-grid .w-feature { grid-column: 1 / -1; grid-row: auto; }
+    .work-grid .w-feature img { aspect-ratio: 3 / 2; height: auto; }
+    .work-grid .w-side, .work-grid .w-half { grid-column: span 6; }
+    .clients ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .work-grid .w-side, .work-grid .w-half { grid-column: 1 / -1; }
+    .clients ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .clients li { aspect-ratio: 3 / 2; }
+  }
+
+  /* reviews: a face beside each quote */
   #reviews .quote--face { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--s-5); align-items: start; }
   #reviews .quote__face { grid-column: 2; grid-row: 1; width: 120px; height: 150px; object-fit: cover; border-radius: var(--r-md); }
-  @media (min-width: 1024px) {
-    #reviews .grid.fill > .span-6 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-    #quote .quote-form textarea { min-height: max(110px, calc(100vh - 522px)); min-height: max(110px, calc(100svh - 522px)); }
-  }
-  @media (min-width: 640px) {
-    #quote .quote-form .field:has(> textarea) { grid-column: 1 / -1; }
-  }
-  @media (max-width: 639px) { main > section.section > .wrap > .fill { flex: 1 0 auto; } #quote .quote-form textarea { min-height: max(110px, calc(200vh - 1355px)); min-height: max(110px, calc(200lvh - 1355px)); } }
-  @media (max-width: 1023px) { #reviews .quote--face + .quote--face { margin-top: var(--s-7, 48px); } }
-  @media (max-width: 1023px) { #products .frame--fill, #process .develop { aspect-ratio: 4 / 3; height: auto; flex: none; } }
+  #reviews .quote--face + .quote--face { margin-top: var(--s-7, 48px); }
   @media (max-width: 639px) { #reviews .quote--face { grid-template-columns: minmax(0, 1fr) 88px; gap: var(--s-4); } #reviews .quote__face { width: 88px; height: 110px; } }
+
+  /* quote form: the message spans the form, at a size for a few lines */
+  #quote .quote-form textarea { min-height: 140px; }
+  @media (min-width: 640px) { #quote .quote-form .field:has(> textarea) { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -123,7 +158,7 @@
           <li data-peek-to="openings" tabindex="0"><span class="rows__name">Openings and gifts</span><p>Inauguration cards, new-born baby kits, bags and printed pen drives.</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="branding" src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo pressed into textured white paper" width="590" height="640" data-source="client" data-subject="logo designed for Devam Hospital">
+          <img class="frame__img" data-peek-for="branding" src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo, a blue lung inside a green shield, pressed into textured white paper" width="815" height="640" data-source="client" data-subject="logo designed for Devam Hospital">
           <img class="frame__img" data-peek-for="pads" src="assets/img/work/padmavati-letterpad.jpg" alt="A folded letterpad with the Padmavati Enterprise logo, a name, a number and a QR code" width="802" height="953" hidden data-source="client" data-subject="letterpad designed by Padmavati Enterprise">
           <img class="frame__img" data-peek-for="files" src="assets/img/work/polyclinic-case-file.jpg" alt="Open case file for The HealthCare PolyClinic with its clinic list, a route map and patient details" width="800" height="640" hidden data-source="client" data-subject="case file printed for a polyclinic">
           <img class="frame__img" data-peek-for="brochures" src="assets/img/work/gynaecare-booklet.jpg" alt="Open booklet for Gynaecare Women's Hospital with a route map and a green cover" width="790" height="640" hidden data-source="client" data-subject="booklet printed for Gynaecare Women's Hospital">
@@ -133,26 +168,39 @@
     </div>
   </section>
 
-  <section class="section" id="work" data-moment="photo-chapters" aria-labelledby="work-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="work-h">Recent work for hospitals in Gujarat</h2><p>Each piece was designed in our studio, checked with the doctor as a proof, then printed.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/work/nidaan-file-folder.jpg" alt="Report folder for Nidaan Radiology and Imaging Centre, its back listing scans and its front showing imaging machines" width="1600" height="1067" data-source="client" data-subject="report folder printed for Nidaan Radiology"></figure>
-          <h3>Report folder for Nidaan Radiology, Bhuj</h3>
-          <p>Every scan the centre offers on the back, the two radiologists and a line for the patient's name on the front.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/work/gynaecare-trifold.jpg" alt="Tri-fold brochure for Gynaecare Women's Hospital showing its facilities and a route map" width="1600" height="1067" data-source="client" data-subject="brochure printed for Gynaecare Women's Hospital"></figure>
-          <h3>Tri-fold brochure for Gynaecare Women's Hospital</h3>
-          <p>Facilities, the operating theatre and IVF lab, and a drawn map to the hospital in Satellite, Ahmedabad.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/work/airmed-visiting-cards.jpg" alt="A stack of red visiting cards for Airmed Pathology Labs and its sonography centre" width="1600" height="1067" data-source="client" data-subject="visiting cards printed for Airmed Pathology Labs"></figure>
-          <h3>Visiting cards for Airmed Pathology Labs</h3>
-          <p>Cards in the lab's own red for its sonography centre, with the branch address and numbers on the back.</p>
-        </li>
-      </ol>
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">Recent work for hospitals in Gujarat</h2>
+        <p>Each piece was designed in our studio, checked with the doctor as a proof, then printed.</p>
+      </div>
+      <div class="work-grid">
+        <figure class="w-feature"><img src="assets/img/work/nidaan-file-folder.jpg" alt="Report folder for Nidaan Radiology and Imaging Centre, its back listing scans and its front showing imaging machines" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"><figcaption><b>Report folder</b>Nidaan Radiology and Imaging Centre, Bhuj</figcaption></figure>
+        <figure class="w-side"><img src="assets/img/work/airmed-visiting-cards.jpg" alt="A stack of red visiting cards for Airmed Pathology Labs and its sonography centre" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"><figcaption><b>Visiting cards</b>Airmed Pathology Labs</figcaption></figure>
+        <figure class="w-side"><img src="assets/img/work/sanjay-shah-trifold.jpg" alt="Tri-fold brochure for Gynaecare Women's Hospital with Dr. Sanjay Shah's name on the cover" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"><figcaption><b>Tri-fold brochure</b>Gynaecare Women's Hospital, Ahmedabad</figcaption></figure>
+        <figure class="w-half"><img src="assets/img/work/shreyan-inauguration-card.jpg" alt="Inauguration card for Shreyan ENT Hospital with a red ribbon on the cover and a route map inside" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"><figcaption><b>Inauguration card</b>Shreyan ENT Hospital, Ahmedabad</figcaption></figure>
+        <figure class="w-half"><img src="assets/img/work/polyclinic-case-file.jpg" alt="Open case file for The HealthCare PolyClinic with its clinic list, a route map and patient details" width="800" height="640" loading="lazy" decoding="async" data-source="client"><figcaption><b>Patient case file</b>The HealthCare PolyClinic</figcaption></figure>
+      </div>
+      <div class="clients">
+        <h3>Hospitals and clinics we have designed for</h3>
+        <ul>
+          <li><img src="assets/img/clients/max-urvashi-hospital.png" alt="Max Super Speciality Surgical Hospital" width="480" height="179" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/darshan-diagnostic.png" alt="Darshan Diagnostic Centre" width="311" height="240" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/chirayu-hospital.png" alt="Chirayu Hospital" width="480" height="116" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/wellspring-ivf.png" alt="Wellspring IVF & Women's Hospital" width="240" height="240" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/gandhinagar-fetal-medicine.png" alt="Gandhinagar Fetal Medicine Centre" width="308" height="240" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/vedanta-hospital.png" alt="Vedanta Hospital" width="480" height="146" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/nivaan-orthopaedic.png" alt="Nivaan Orthopaedic Hospital" width="144" height="240" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/new-life-surgical.png" alt="New Life Surgical Hospital" width="480" height="135" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/saavi-womens-hospital.png" alt="Saavi Women's Hospital" width="480" height="170" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/aarna-superspeciality.png" alt="Aarna Superspeciality Hospital" width="480" height="195" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/cure-sight-laser.png" alt="Cure Sight Laser Centre" width="480" height="187" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/anya-skin-clinic.png" alt="Anya Skin Clinic" width="480" height="198" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/qutis-skin.png" alt="Qutis Skin and Laser Clinic" width="480" height="223" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/devam-hospital.png" alt="Devam Hospital" width="480" height="208" loading="lazy" decoding="async"></li>
+          <li><img src="assets/img/clients/dr-mauli-shah.png" alt="Dr. Mauli Shah, Orthodontist" width="176" height="240" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -183,7 +231,6 @@
             <h2 id="reviews-h">Reviews from doctors</h2>
             <p>Over 2,000 doctors and hospitals have ordered from us since 1977, from single clinics to multi-speciality hospitals.</p>
           </div>
-          <p>We have also designed for Max Super Speciality Surgical Hospital, Darshan Diagnostic Centre, Chirayu Hospital, Wellspring IVF and Gandhinagar Fetal Medicine Centre.</p>
         </div>
         <div class="span-6 start-7 stack-6">
           <figure class="quote quote--face">
@@ -206,7 +253,7 @@
     </div>
   </section>
 
-  <section class="section" id="quote" style="--hm: 2" aria-labelledby="quote-h">
+  <section class="section" id="quote" aria-labelledby="quote-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-6">
