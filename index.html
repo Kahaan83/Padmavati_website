@@ -8,11 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Padmavati Enterprise: design and print for doctors and hospitals">
 <meta property="og:description" content="Healthcare stationery and branding from Ahmedabad, designed in-house and printed since 1977.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://padmavatienterprise.com/share.jpg">
+<meta property="og:url" content="https://padmavatienterprise.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="theme-color" content="#f7f8f6">
-<!-- <link rel="canonical" href="https://padmavatienterprise.com/"> -->
+<link rel="canonical" href="https://padmavatienterprise.com/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +40,7 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <style>
   /* the client's own logo file in the bar and on the dark footer */
   .nav__logo img { height: 40px; }
@@ -54,8 +55,7 @@
   /* products: each sample mounted whole on a soft panel, never cropped */
   #products .frame--fill { aspect-ratio: 5 / 4; height: auto; background: var(--p-surface); border-radius: var(--r-lg, 16px); }
   #products .frame__img { object-fit: contain; padding: clamp(16px, 3vw, 40px); }
-  #products .rows__name, #process .rows__name { font-size: 1.25rem; font-weight: 600; }
-  #process .develop { aspect-ratio: 4 / 3; height: auto; }
+  #products .rows__name { font-size: 1.25rem; font-weight: 600; }
 
   /* work: a mosaic of real pieces, each captioned with piece, client and city */
   .work-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7, 48px); }
@@ -91,18 +91,54 @@
   #reviews .quote--face + .quote--face { margin-top: var(--s-7, 48px); }
   @media (max-width: 639px) { #reviews .quote--face { grid-template-columns: minmax(0, 1fr) 88px; gap: var(--s-4); } #reviews .quote__face { width: 88px; height: 110px; } }
 
+
+  /* hero: three real printed pieces, dealt onto the table one after another on load */
+  .pstack { background: var(--p-surface); }
+  .pstack__pc { position: absolute; overflow: hidden; border-radius: var(--r-md, 10px); background: #fff; box-shadow: 0 1px 2px rgb(19 33 44 / .08), 0 18px 40px -16px rgb(19 33 44 / .28); }
+  .pstack__pc img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pstack__pc--a { left: 7%; top: 7%; width: 86%; aspect-ratio: 3 / 2; }
+  .pstack__pc--b { left: 5%; bottom: 5%; width: 32%; aspect-ratio: 802 / 953; }
+  .pstack__pc--c { right: 5%; bottom: 9%; width: 46%; aspect-ratio: 3 / 2; }
+  @media (max-width: 1023px) { .hero__art.pstack { flex: none; height: auto; aspect-ratio: 5 / 4; } }
+  @media (max-width: 639px) { .hero__art.pstack { aspect-ratio: 3 / 2; margin-top: var(--s-5); } .pstack__pc--a { left: 5%; top: 6%; width: 70%; } .pstack__pc--b { left: auto; right: 5%; top: 6%; bottom: auto; width: 24%; } .pstack__pc--c { right: 5%; bottom: 6%; width: 42%; } }
+  @keyframes pstack-deal { from { opacity: 0; transform: translateY(28px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    html.m-enter:not([data-motion="off"]) .pstack__pc { animation: pstack-deal 900ms var(--m-ease-enter, cubic-bezier(.22,1,.36,1)) both; }
+    html.m-enter:not([data-motion="off"]) .pstack__pc--a { animation-delay: 120ms; }
+    html.m-enter:not([data-motion="off"]) .pstack__pc--b { animation-delay: 520ms; }
+    html.m-enter:not([data-motion="off"]) .pstack__pc--c { animation-delay: 820ms; }
+  }
+
+  /* reviews: the three figures, the count runs once as they come on screen */
+  .pstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5, 24px); margin: 0; }
+  .pstats > div { border-top: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent); padding-top: var(--s-4, 16px); display: flex; flex-direction: column; gap: var(--s-2, 8px); }
+  .pstats dd { order: -1; white-space: nowrap; }
+  .pstats dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 1rem + 1.1vw, 2.1rem); line-height: 1.1; letter-spacing: -0.03em; color: var(--p-accent); font-variant-numeric: tabular-nums; }
+  .pstats dt { color: var(--p-muted); font-size: 0.95rem; }
+  @media (max-width: 639px) { .pstats { grid-template-columns: 1fr; gap: var(--s-4, 16px); } .pstats > div { flex-direction: row; justify-content: space-between; align-items: baseline; } }
+  #products .rows__name.link { color: inherit; }
+
+  @media (max-width: 639px) { footer.closing { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
   /* quote form: the message spans the form, at a size for a few lines */
   #quote .quote-form textarea { min-height: 140px; }
   @media (min-width: 640px) { #quote .quote-form .field:has(> textarea) { grid-column: 1 / -1; } }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Padmavati Enterprise",
+"description":"Design and print for doctors, clinics and hospitals: logos, prescription pads, case files, NABH forms and brochures.",
+"url":"https://padmavatienterprise.com/","logo":"https://padmavatienterprise.com/assets/img/logo.png","image":"https://padmavatienterprise.com/share.jpg",
+"telephone":"+91-94263-38720","email":"sarthaktradingco@gmail.com","foundingDate":"1977",
+"address":{"@type":"PostalAddress","streetAddress":"7/38 Patrakar Colony, near Vijay Nagar School, Vijaynagar, Naranpura","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380013","addressCountry":"IN"},
+"areaServed":"Gujarat"}
+</script>
 </head>
 <body>
 <!-- type: service
-     deal: hero film (the frame holds the client's stationery mockup; no film, so no play control), nav nav-centre,
+     deal: hero collage (three of the client's own printed pieces dealt in on load), nav nav-centre,
            close close-photo, footer footer-dark, rhythm dark-band (#process), buttons arrow, mark: the client's own logo
      palette: the client's logo colours through start.mjs brand (navy ink, logo blue action, cool off-white ground);
            type hanken (Hanken Grotesk)
-     moments: picture-develops on the products photograph (#products), photo-chapters on the work (#work) -->
+     moments: pinned-chapters on the order process (#process); counts on the reviews figures (client asked for counters) -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -125,20 +161,21 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill">
-        <img src="assets/img/work/shreyan-stationery.jpg" alt="Letterhead and two visiting cards designed for Shreyan ENT Hospital, with a pencil and a binder clip" width="1600" height="1065" style="--ly-pos: 50% 50%; --ly-pos-phone: 38% 50%" fetchpriority="high" data-source="client" data-subject="stationery printed for Shreyan ENT Hospital">
-        <div class="hero__over">
-          <div>
-            <h1 id="hero-h">Design and print for doctors and hospitals</h1>
-            <p class="hero__lead">Logos, Rx pads, case files, NABH forms and brochures, designed and printed in Ahmedabad since 1977.</p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-              <a class="btn btn--secondary" href="#work">See our work</a>
-            </div>
-          </div>
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Design and print for doctors and hospitals</h1>
+        <p class="hero__lead">Logos, Rx pads, case files, NABH forms and brochures, designed and printed in Ahmedabad since 1977.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/919426338720?text=Hello%20Padmavati%20Enterprise%2C%20I%20would%20like%20a%20quote%20for%20printing." target="_blank" rel="noopener">Get a quote on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#work">See our work</a>
         </div>
+        <p class="hero__proof">Over 2,000 doctors and hospitals served from Naranpura, Ahmedabad.</p>
+      </div>
+      <div class="hero__art pstack span-6 start-7" role="img" aria-label="Stationery designed and printed for Shreyan ENT Hospital, a Padmavati letterpad and Airmed Pathology visiting cards, stacked">
+        <div class="pstack__pc pstack__pc--a"><img src="assets/img/work/shreyan-stationery.jpg" alt="" width="1600" height="1065" fetchpriority="high" data-source="client"></div>
+        <div class="pstack__pc pstack__pc--b"><img src="assets/img/work/padmavati-letterpad.jpg" alt="" width="802" height="953" data-source="client"></div>
+        <div class="pstack__pc pstack__pc--c"><img src="assets/img/work/airmed-visiting-cards.jpg" alt="" width="1600" height="1067" data-source="client"></div>
       </div>
     </div></div>
   </section>
@@ -151,11 +188,11 @@
       </div>
       <div class="grid grid--top fill" data-peek>
         <ul class="rows span-5">
-          <li data-peek-to="branding" tabindex="0"><span class="rows__name">Clinic branding</span><p>Logo, visiting cards and signage artwork for a new practice.</p></li>
-          <li data-peek-to="pads" tabindex="0"><span class="rows__name">Prescription pads and letterpads</span><p>Your degrees, timings and clinic address, laid out to write on.</p></li>
-          <li data-peek-to="files" tabindex="0"><span class="rows__name">Files, NABH forms and registers</span><p>OPD and IPD files, consent forms, indoor documents and ID cards.</p></li>
-          <li data-peek-to="brochures" tabindex="0"><span class="rows__name">Brochures and booklets</span><p>One-fold to four-fold, for services, packages and patient advice.</p></li>
-          <li data-peek-to="openings" tabindex="0"><span class="rows__name">Openings and gifts</span><p>Inauguration cards, new-born baby kits, bags and printed pen drives.</p></li>
+          <li data-peek-to="branding" tabindex="0"><a class="rows__name link" href="clinic-branding.html">Clinic branding</a><p>Logo, visiting cards and signage artwork for a new practice.</p></li>
+          <li data-peek-to="pads" tabindex="0"><a class="rows__name link" href="prescription-pads.html">Prescription pads and letterpads</a><p>Your degrees, timings and clinic address, laid out to write on.</p></li>
+          <li data-peek-to="files" tabindex="0"><a class="rows__name link" href="hospital-files-nabh-forms.html">Files, NABH forms and registers</a><p>OPD and IPD files, consent forms, indoor documents and ID cards.</p></li>
+          <li data-peek-to="brochures" tabindex="0"><a class="rows__name link" href="brochures.html">Brochures and booklets</a><p>One-fold to four-fold, for services, packages and patient advice.</p></li>
+          <li data-peek-to="openings" tabindex="0"><a class="rows__name link" href="clinic-branding.html">Openings and gifts</a><p>Inauguration cards, new-born baby kits, bags and printed pen drives.</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" data-peek-for="branding" src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo, a blue lung inside a green shield, pressed into textured white paper" width="815" height="640" data-source="client" data-subject="logo designed for Devam Hospital">
@@ -204,22 +241,34 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-5 stack-6">
-          <div class="section-head">
-            <h2 id="process-h">The order process in 3 steps</h2>
-            <p>Most orders start with a WhatsApp message and end with a box delivered to the clinic.</p>
-          </div>
-          <ol class="rows">
-            <li><span class="rows__name">1. Your details on WhatsApp</span><p>Your name, degrees and logo, or a photo of an old print. A rough phone photo is enough.</p></li>
-            <li><span class="rows__name">2. A design proof to approve</span><p>We check spellings, numbers and colours with you before anything is printed.</p></li>
-            <li><span class="rows__name">3. The printed order, delivered</span><p>Short and medium runs, printed, packed and sent to your clinic or hospital.</p></li>
-          </ol>
-        </div>
-        <figure class="develop frame frame--photo frame--fill span-6 start-7" data-moment="picture-develops"><img class="frame__img" src="assets/img/photo-f28533487-960.jpg" srcset="assets/img/photo-f28533487-500.jpg 500w, assets/img/photo-f28533487-960.jpg 960w" sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 50vw" alt="A small offset press with a stack of paper running through its rollers" width="960" height="722" loading="lazy" decoding="async" data-source="stand-in" data-subject="offset printing press"></figure>
+  <section class="section ground-inverse" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="process-h">How an order goes, from message to delivery</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. Your details on WhatsApp</h3>
+            <p>Your name, degrees and logo, or a photo of an old print. A rough phone photo is enough.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/work/gynaecare-booklet.jpg" alt="Open booklet for Gynaecare Women's Hospital with a route map and a green cover" width="790" height="640" loading="lazy" decoding="async" data-source="client"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. Designed in our studio</h3>
+            <p>Our designers lay out the logo, pad or file to fit what a clinic writes on it every day.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo, a blue lung inside a green shield, pressed into textured white paper" width="815" height="640" loading="lazy" decoding="async" data-source="client"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. A proof for you to approve</h3>
+            <p>We check spellings, numbers and colours with you before anything is printed.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/work/sanjay-shah-trifold.jpg" alt="Tri-fold brochure for Gynaecare Women's Hospital with Dr. Sanjay Shah's name on the cover" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>4. Printed and delivered</h3>
+            <p>Short and medium runs, printed, packed and sent to your clinic or hospital.</p>
+            <figure class="mo-pc__visual"><img src="assets/img/photo-f28533487-960.jpg" srcset="assets/img/photo-f28533487-500.jpg 500w, assets/img/photo-f28533487-960.jpg 960w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A small offset press with a stack of paper running through its rollers" width="960" height="722" loading="lazy" decoding="async" data-source="stand-in" data-subject="offset printing press"></figure>
+          </li>
+        </ol>
       </div>
+      <div class="mo-pc__visuals frame"></div>
     </div>
   </section>
 
@@ -229,8 +278,13 @@
         <div class="span-5 stack-6">
           <div class="section-head">
             <h2 id="reviews-h">Reviews from doctors</h2>
-            <p>Over 2,000 doctors and hospitals have ordered from us since 1977, from single clinics to multi-speciality hospitals.</p>
+            <p>From single clinics to multi-speciality hospitals across Gujarat.</p>
           </div>
+          <dl class="pstats">
+            <div><dt>Printing for healthcare since</dt><dd>1977</dd></div>
+            <div><dt>Doctors and hospitals served</dt><dd data-m-count="1400">Over 2,000</dd></div>
+            <div><dt>People in design and print</dt><dd data-m-count="900">About 15</dd></div>
+          </dl>
         </div>
         <div class="span-6 start-7 stack-6">
           <figure class="quote quote--face">
@@ -311,7 +365,7 @@
           <a class="nav__logo" href="#top"><img src="assets/img/logo-white.png" alt="Padmavati Enterprise" width="300" height="105"></a>
           <p class="footer__lede">Design and print for healthcare, since 1977.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Products</h3><ul><li><a href="#products">Branding</a></li><li><a href="#products">Stationery</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Products</h3><ul><li><a href="clinic-branding.html">Clinic branding</a></li><li><a href="prescription-pads.html">Prescription pads</a></li><li><a href="hospital-files-nabh-forms.html">Files and NABH forms</a></li><li><a href="brochures.html">Brochures</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Recent work</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#process">How orders work</a></li><li><a href="#quote">Quote form</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+919426338720">Call us</a></li><li><a href="mailto:sarthaktradingco@gmail.com">Email us</a></li></ul></div>
