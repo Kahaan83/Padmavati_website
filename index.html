@@ -118,24 +118,34 @@
   @media (max-width: 639px) { .pstats { grid-template-columns: 1fr; gap: var(--s-4, 16px); } .pstats > div { flex-direction: row; justify-content: space-between; align-items: baseline; } }
   #products .rows__name.link { color: inherit; }
 
-  /* design desk: flat artwork from the studio, one quiet rail under the printed pieces */
+  /* design desk: studio artwork shown as printed pieces on a desk; one brand set leads, the rest in a quiet rail */
   .desk { margin-top: var(--s-9, 96px); }
-  .desk__head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-5, 24px); }
-  .desk__head h3 { font-size: 1.25rem; font-weight: 600; margin: 0; }
-  .desk__head p { color: var(--p-muted); margin: var(--s-2, 8px) 0 0; max-width: 52ch; }
+  .desk__feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+  .desk__intro { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--s-4, 16px); padding-bottom: var(--s-3, 12px); }
+  .desk__intro h3 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+  .desk__intro > p:not(.desk__cap) { color: var(--p-muted); margin: 0; }
+  .desk__intro .desk__cap { margin-top: var(--s-3, 12px); padding-top: var(--s-4, 16px); border-top: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .desk__item--feature { grid-column: 5 / -1; }
+  .desk__item.desk__item--feature img { aspect-ratio: 16 / 9; }
+  .desk__cap { margin: 0; font-size: 0.9rem; color: var(--p-muted); }
+  .desk__cap b { display: block; color: var(--p-ink); font-weight: 600; font-size: 0.95rem; }
+  .desk__head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5, 24px); margin-top: var(--s-8, 64px); }
+  .desk__head p { color: var(--p-muted); margin: 0; }
   .desk__nav { display: flex; gap: var(--s-2, 8px); flex: none; }
   .desk__btn, .desk__step, .desk__close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent); background: #fff; color: var(--p-ink); cursor: pointer; transition: background var(--dur) var(--ease), opacity var(--dur) var(--ease); }
   .desk__btn:hover, .desk__step:hover, .desk__close:hover { background: var(--p-surface); }
   .desk__btn:disabled { opacity: .35; cursor: default; background: #fff; }
   .desk svg, .desk__view svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .desk__rail { list-style: none; margin: var(--s-5, 24px) 0 0; padding: 0 0 var(--s-3, 12px); display: flex; gap: var(--s-4, 16px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .desk__rail { list-style: none; margin: var(--s-5, 24px) 0 0; padding: 0 0 var(--s-3, 12px); display: flex; gap: var(--s-4, 16px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .desk__rail::-webkit-scrollbar { display: none; }
-  .desk__rail li { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--s-3, 12px); }
-  .desk__item { display: block; padding: 0; border: 0; background: var(--p-surface); border-radius: var(--r-md, 10px); overflow: hidden; cursor: zoom-in; box-shadow: 0 0 0 1px color-mix(in oklab, var(--p-ink) 8%, transparent); }
-  .desk__item img { display: block; height: 240px; width: auto; transition: transform 500ms var(--ease); }
-  .desk__item:hover img, .desk__item:focus-visible img { transform: scale(1.025); }
-  .desk__rail p { margin: 0; font-size: 0.9rem; color: var(--p-muted); }
-  .desk__rail p b { display: block; color: var(--p-ink); font-weight: 600; font-size: 0.95rem; }
+  .desk__rail li { flex: 0 0 clamp(260px, 30%, 380px); scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--s-3, 12px); }
+  .desk__item { display: block; width: 100%; padding: 0; border: 0; background: var(--p-surface); border-radius: var(--r-lg, 16px); overflow: hidden; cursor: zoom-in; }
+  .desk__item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; transition: transform 700ms var(--ease); }
+  .desk__item:hover img, .desk__item:focus-visible img { transform: scale(1.03); }
+  @media (max-width: 1023px) {
+    .desk__intro { grid-column: 1 / -1; padding-bottom: 0; }
+    .desk__item--feature { grid-column: 1 / -1; grid-row: 1; }
+  }
   .desk__view { width: min(1200px, 94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: var(--r-lg, 16px); background: #fff; overflow: visible; }
   .desk__view::backdrop { background: rgb(13 20 28 / .78); }
   .desk__view figure { margin: 0; display: flex; flex-direction: column; }
@@ -152,7 +162,7 @@
   @media (max-width: 1279px) { .desk__step--prev { left: 8px; } .desk__step--next { right: 8px; } }
   @media (max-width: 639px) {
     .desk__nav { display: none; }
-    .desk__item img { height: 180px; }
+    .desk__rail li { flex-basis: 76%; }
     .desk__rail { margin-inline: calc(-1 * var(--gut, 20px)); padding-inline: var(--gut, 20px); scroll-padding-inline: var(--gut, 20px); }
     .desk__close { top: -52px; }
   }
@@ -258,29 +268,32 @@
         <figure class="w-half"><img src="assets/img/work/polyclinic-case-file.jpg" alt="Open case file for The HealthCare PolyClinic with its clinic list, a route map and patient details" width="800" height="640" loading="lazy" decoding="async" data-source="client"><figcaption><b>Patient case file</b>The HealthCare PolyClinic</figcaption></figure>
       </div>
       <div class="desk">
-        <div class="desk__head">
-          <div>
+        <div class="desk__feature">
+          <div class="desk__intro">
             <h3 id="desk-h">From the design desk</h3>
-            <p>Files and visiting cards we drew for clinics, as sent to print. Open one to see it in full.</p>
+            <p>Zensmiles Dental Hospital asked for one look across everything a patient holds, so the patient file and the visiting cards were drawn together, down to the gold tooth.</p>
+            <p class="desk__cap"><b>Patient file and visiting cards</b>Zensmiles Dental Hospital, Ahmedabad</p>
           </div>
+          <button type="button" class="desk__item desk__item--feature" data-full="assets/img/designs/zensmiles-file.jpg" data-w="2000" data-h="1335" aria-label="Open the Zensmiles patient file full size"><img src="assets/img/designs/set-zensmiles.jpg" alt="The Zensmiles Dental Hospital patient file opened flat beside its green and white visiting cards" width="1600" height="900" loading="lazy" decoding="async" data-source="client"></button>
+        </div>
+        <div class="desk__head">
+          <p>More files and cards from the studio. Open one to see the artwork flat.</p>
           <div class="desk__nav">
             <button type="button" class="desk__btn" data-dir="-1" aria-label="Scroll back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
             <button type="button" class="desk__btn" data-dir="1" aria-label="Scroll forward"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
           </div>
         </div>
         <ul class="desk__rail">
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/anand-file.jpg" data-w="2000" data-h="1409"><img src="assets/img/designs/anand-file-thumb.jpg" alt="Patient file for Anand Women's Hospital: a line drawing of the hospital building on the cover and a lotus on the back" width="795" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Anand Women's Hospital</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/zensmiles-card.jpg" data-w="1800" data-h="528"><img src="assets/img/designs/zensmiles-card-thumb.jpg" alt="Visiting card for Zensmiles Dental Hospital: a gold tooth logo on white, with the doctor's details on a green back" width="809" height="480" loading="lazy" decoding="async" data-source="client"></button><p><b>Visiting card</b>Zensmiles Dental Hospital</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/wings-file.jpg" data-w="2000" data-h="1277"><img src="assets/img/designs/wings-file-thumb.jpg" alt="Patient file for Wings Women's Hospital in pink, with a photograph of hands making a heart around a baby's feet" width="877" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Wings Women's Hospital</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/vision-card.jpg" data-w="1800" data-h="517"><img src="assets/img/designs/vision-card-thumb.jpg" alt="Visiting card for Vision Imaging and Diagnostics in white and teal, listing MRI, CT and sonography services" width="810" height="480" loading="lazy" decoding="async" data-source="client"></button><p><b>Visiting card</b>Vision Imaging &amp; Diagnostics</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/manavdeep-file.jpg" data-w="2000" data-h="1410"><img src="assets/img/designs/manavdeep-file-thumb.jpg" alt="Patient file for Manavdeep Hospital with a mother and newborn on the cover and services listed in Gujarati" width="794" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Manavdeep Hospital</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/cosmocare-card.jpg" data-w="1800" data-h="520"><img src="assets/img/designs/cosmocare-card-thumb.jpg" alt="Visiting card for Cosmocare Dental and Maxillofacial Surgery Hospital, a line drawing of teeth on olive green" width="817" height="480" loading="lazy" decoding="async" data-source="client"></button><p><b>Visiting card</b>Cosmocare Dental</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/mila-file.jpg" data-w="2000" data-h="1406"><img src="assets/img/designs/mila-file-thumb.jpg" alt="Patient file for Mila Aesthetics: the name set in spaced capitals on a plain white cover" width="797" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Mila Aesthetics</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/parmar-card.jpg" data-w="1800" data-h="521"><img src="assets/img/designs/parmar-card-thumb.jpg" alt="Visiting card for Dr. Vishal Parmar, a glowing pair of kidneys above an open hand on deep blue" width="811" height="480" loading="lazy" decoding="async" data-source="client"></button><p><b>Visiting card</b>Dr. Vishal Parmar, nephrologist</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/mavani-file.jpg" data-w="2000" data-h="1402"><img src="assets/img/designs/mavani-file-thumb.jpg" alt="Patient file for Mavani Kidney Care in pale blue, with a kidney growing like a plant from a glass of water" width="799" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Mavani Kidney Care</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/vidhaan-card.jpg" data-w="1800" data-h="524"><img src="assets/img/designs/vidhaan-card-thumb.jpg" alt="Visiting card for Vidhaan Dental Clinic, a gold tooth emblem on dark green" width="811" height="480" loading="lazy" decoding="async" data-source="client"></button><p><b>Visiting card</b>Vidhaan Dental Clinic</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/bansri-file.jpg" data-w="2000" data-h="1413"><img src="assets/img/designs/bansri-file-thumb.jpg" alt="Patient file for Dr. Bansri's skin clinic, a peach drop drawn in fine lines with the words &quot;be the change&quot;" width="793" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Dr. Bansri, dermatologist</p></li>
-          <li><button type="button" class="desk__item" data-full="assets/img/designs/zensmiles-file.jpg" data-w="2000" data-h="1335"><img src="assets/img/designs/zensmiles-file-thumb.jpg" alt="Patient file for Zensmiles Dental Hospital with a route map on the back and a soft grey tooth outline on the cover" width="839" height="560" loading="lazy" decoding="async" data-source="client"></button><p><b>Patient file</b>Zensmiles Dental Hospital</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/anand-file.jpg" data-w="2000" data-h="1409" aria-label="Open the patient file for Anand Women's Hospital full size"><img src="assets/img/designs/mock-anand.jpg" alt="The front and back covers of Anand Women's Hospital's patient file lying on a sage desk, a line drawing of the hospital on the front" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Anand Women's Hospital</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/vision-card.jpg" data-w="1800" data-h="517" aria-label="Open the visiting card for Vision Imaging &amp; Diagnostics full size"><img src="assets/img/designs/mock-vision.jpg" alt="Two Vision Imaging and Diagnostics visiting cards, white and teal, fanned on a pale green desk" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Visiting card</b>Vision Imaging &amp; Diagnostics</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/wings-file.jpg" data-w="2000" data-h="1277" aria-label="Open the patient file for Wings Women's Hospital full size"><img src="assets/img/designs/mock-wings.jpg" alt="Wings Women's Hospital's patient file opened flat on a pink desk, hands making a heart around a baby's feet on the cover" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Wings Women's Hospital</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/cosmocare-card.jpg" data-w="1800" data-h="520" aria-label="Open the visiting card for Cosmocare Dental full size"><img src="assets/img/designs/mock-cosmocare.jpg" alt="Cosmocare Dental visiting cards, an olive front with a line drawing of teeth over the white back" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Visiting card</b>Cosmocare Dental</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/manavdeep-file.jpg" data-w="2000" data-h="1410" aria-label="Open the patient file for Manavdeep Hospital full size"><img src="assets/img/designs/mock-manavdeep.jpg" alt="Manavdeep Hospital's patient file, front and back, with a mother and newborn on the cover and services in Gujarati on the back" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Manavdeep Hospital</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/parmar-card.jpg" data-w="1800" data-h="521" aria-label="Open the visiting card for Dr. Vishal Parmar, nephrologist full size"><img src="assets/img/designs/mock-parmar.jpg" alt="Dr. Vishal Parmar's deep blue visiting cards, glowing kidneys above an open hand" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Visiting card</b>Dr. Vishal Parmar, nephrologist</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/mila-file.jpg" data-w="2000" data-h="1406" aria-label="Open the patient file for Mila Aesthetics full size"><img src="assets/img/designs/mock-mila.jpg" alt="Mila Aesthetics' plain white patient file, the name in spaced capitals, on a warm grey desk" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Mila Aesthetics</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/vidhaan-card.jpg" data-w="1800" data-h="524" aria-label="Open the visiting card for Vidhaan Dental Clinic full size"><img src="assets/img/designs/mock-vidhaan.jpg" alt="Vidhaan Dental Clinic visiting cards, a gold tooth emblem on dark green over the white back" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Visiting card</b>Vidhaan Dental Clinic</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/mavani-file.jpg" data-w="2000" data-h="1402" aria-label="Open the patient file for Mavani Kidney Care full size"><img src="assets/img/designs/mock-mavani.jpg" alt="Mavani Kidney Care's patient file opened flat, a kidney growing like a plant from a glass of water on the cover" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Mavani Kidney Care</p></li>
+          <li><button type="button" class="desk__item" data-full="assets/img/designs/bansri-file.jpg" data-w="2000" data-h="1413" aria-label="Open the patient file for Dr. Bansri, dermatologist full size"><img src="assets/img/designs/mock-bansri.jpg" alt="Dr. Bansri's skin clinic file opened flat, a peach drop drawn in fine lines with the words be the change" width="1000" height="750" loading="lazy" decoding="async" data-source="client"></button><p class="desk__cap"><b>Patient file</b>Dr. Bansri, dermatologist</p></li>
         </ul>
       </div>
       <dialog class="desk__view" aria-label="Design, full size">
@@ -478,9 +491,9 @@
 <script>
   // design desk: arrows scroll the rail a screen at a time; a tap opens the artwork full size
   (function () {
-    var rail = document.querySelector('.desk__rail'), view = document.querySelector('.desk__view');
+    var desk = document.querySelector('.desk'), rail = document.querySelector('.desk__rail'), view = document.querySelector('.desk__view');
     if (!rail || !view || !view.showModal) return;
-    var btns = document.querySelectorAll('.desk__btn'), items = [].slice.call(rail.querySelectorAll('.desk__item'));
+    var btns = document.querySelectorAll('.desk__btn'), items = [].slice.call(desk.querySelectorAll('.desk__item'));
     var img = view.querySelector('img'), cap = view.querySelector('figcaption'), at = 0;
     var ends = function () { btns[0].disabled = rail.scrollLeft < 4; btns[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
     btns.forEach(function (b) { b.addEventListener('click', function () { rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * 0.8, behavior: 'smooth' }); }); });
@@ -488,7 +501,7 @@
     var show = function (i) {
       at = (i + items.length) % items.length; var it = items[at], t = it.querySelector('img');
       img.src = it.dataset.full; img.width = it.dataset.w; img.height = it.dataset.h; img.alt = t.alt;
-      cap.innerHTML = it.nextElementSibling.innerHTML;
+      cap.innerHTML = it.parentNode.querySelector('.desk__cap').innerHTML;
     };
     items.forEach(function (it, i) { it.addEventListener('click', function () { show(i); view.showModal(); }); });
     view.querySelectorAll('.desk__step').forEach(function (b) { b.addEventListener('click', function () { show(at + +b.dataset.step); }); });
