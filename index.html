@@ -48,7 +48,8 @@
   @media (max-width: 639px) { .nav__logo img { height: 32px; } }
 
   /* sections are as tall as what they hold, with the kit's own padding above and below */
-  main > section.section:not(.hero), footer.closing { height: auto; min-height: 0; }
+  /* (not the process section while it pins: its moment needs the two screens it scrolls through) */
+  main > section.section:not(.hero):not(.is-live), footer.closing { height: auto; min-height: 0; }
   main > section.section > .wrap { height: auto; }
   main > section.section > .wrap > .fill { flex: 0 0 auto; }
 
@@ -118,7 +119,7 @@
   @media (max-width: 639px) { .pstats { grid-template-columns: 1fr; gap: var(--s-4, 16px); } .pstats > div { flex-direction: row; justify-content: space-between; align-items: baseline; } }
   #products .rows__name.link { color: inherit; }
 
-  /* design desk: studio artwork shown as printed pieces on a desk; one brand set leads, the rest in a quiet rail */
+  /* design desk: office artwork shown as printed pieces on a desk; one brand set leads, the rest in a quiet rail */
   .desk { margin-top: var(--s-9, 96px); }
   .desk__feature { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
   .desk__intro { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: var(--s-4, 16px); padding-bottom: var(--s-3, 12px); }
@@ -258,7 +259,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-h">Recent work for hospitals in Gujarat</h2>
-        <p>Each piece was designed in our studio, checked with the doctor as a proof, then printed.</p>
+        <p>Each piece was designed in our office, checked with the doctor as a proof, then printed.</p>
       </div>
       <div class="work-grid">
         <figure class="w-feature"><img src="assets/img/work/nidaan-file-folder.jpg" alt="Report folder for Nidaan Radiology and Imaging Centre, its back listing scans and its front showing imaging machines" width="1600" height="1067" loading="lazy" decoding="async" data-source="client"><figcaption><b>Report folder</b>Nidaan Radiology and Imaging Centre, Bhuj</figcaption></figure>
@@ -277,7 +278,7 @@
           <button type="button" class="desk__item desk__item--feature" data-full="assets/img/designs/zensmiles-file.jpg" data-w="2000" data-h="1335" aria-label="Open the Zensmiles patient file full size"><img src="assets/img/designs/set-zensmiles.jpg" alt="The Zensmiles Dental Hospital patient file opened flat beside its green and white visiting cards" width="1600" height="900" loading="lazy" decoding="async" data-source="client"></button>
         </div>
         <div class="desk__head">
-          <p>More files and cards from the studio. Open one to see the artwork flat.</p>
+          <p>More files and cards from our office. Open one to see the artwork flat.</p>
           <div class="desk__nav">
             <button type="button" class="desk__btn" data-dir="-1" aria-label="Scroll back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
             <button type="button" class="desk__btn" data-dir="1" aria-label="Scroll forward"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -336,7 +337,7 @@
             <figure class="mo-pc__visual"><img src="assets/img/work/gynaecare-booklet.jpg" alt="Open booklet for Gynaecare Women's Hospital with a route map and a green cover" width="790" height="640" loading="lazy" decoding="async" data-source="client"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>2. Designed in our studio</h3>
+            <h3>2. Designed in our office</h3>
             <p>Our designers lay out the logo, pad or file to fit what a clinic writes on it every day.</p>
             <figure class="mo-pc__visual"><img src="assets/img/work/devam-logo.jpg" alt="The Devam Hospital logo, a blue lung inside a green shield, pressed into textured white paper" width="815" height="640" loading="lazy" decoding="async" data-source="client"></figure>
           </li>
